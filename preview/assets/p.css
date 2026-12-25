@@ -11,6 +11,10 @@ img{display:block;max-width:100%}
 .hd-top{display:flex;align-items:center;gap:10px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
 .brand{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto}
 .brand img{width:34px;height:34px;border-radius:10px}
+.brand img.lockup{width:auto;height:44px;border-radius:0}
+.brand img.lockup.sm{height:30px}
+@media(min-width:720px){.brand img.lockup{height:58px}.brand img.lockup.sm{height:38px}}
+@media(max-width:479px){.brand .tg{display:none}}
 .wm{font-size:20px;font-weight:800;color:var(--maroon);letter-spacing:-.3px;line-height:1.1}
 .wm.sm{font-size:16px}
 .tg{font-size:10px;color:var(--muted);letter-spacing:.2px}
