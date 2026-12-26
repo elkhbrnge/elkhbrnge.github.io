@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { buildAll } from './assets/js/render.js';
 
@@ -8,6 +9,14 @@ const outDir = demo ? path.join(root, '_demo') : root;
 const srcFile = demo ? '/downloads/mansheet-demo/articles.json' : path.join(root, 'data/articles.json');
 
 const site = JSON.parse(fs.readFileSync(path.join(root, 'data/site.json'), 'utf8'));
+// بصمة إصدار للأصول: بتتغيّر لما الـCSS أو الـJS يتغيّروا، عشان الكاش عند الزائر ما يخليه على نسخة قديمة
+{
+  const h = createHash('sha1');
+  for (const f of ['assets/css/site.css', 'assets/js/site.js', 'assets/js/render.js']) {
+    try { h.update(fs.readFileSync(path.join(root, f))); } catch (e) {}
+  }
+  site.assetVersion = h.digest('hex').slice(0, 8);
+}
 if (process.env.BASE_URL) site.baseUrl = process.env.BASE_URL;
 const articles = JSON.parse(fs.readFileSync(srcFile, 'utf8'));
 // متغير واحد لرابط أداة VideoStyler: غيّره في data/site.json
