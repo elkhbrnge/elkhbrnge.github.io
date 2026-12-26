@@ -4,9 +4,14 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   submit:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -14,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: إرسال الصفحات المتغيرة إلى IndexNow
+      - name: إرسال الصفحات المتغيرة بعد ما النشر يخلص
         run: |
           set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
