@@ -1,0 +1,25 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: إرسال الصفحات المتغيرة إلى IndexNow
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node tools/indexnow.mjs --all
+          else
+            changed=$(git diff --name-only HEAD^ HEAD | tr '\n' ' ' || true)
+            node tools/indexnow.mjs --files "$changed"
+          fi
