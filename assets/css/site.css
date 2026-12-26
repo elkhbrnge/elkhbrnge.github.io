@@ -514,8 +514,8 @@ button{font-family:inherit}
   padding:4px 9px;
   padding-inline-start:24px;
   border-radius:999px;
-  background-color:rgba(14,43,42,.82);
-  background-image:url('../img/brand/khobrngy_mark.svg');
+  background-color:#0A0F18;
+  background-image:url('../img/brand/ek-mark-48.png');
   background-repeat:no-repeat;
   background-position:5px center;
   background-size:14px 14px;
@@ -544,20 +544,20 @@ button{font-family:inherit}
   content:"";
   width:32px;height:32px;padding:0;
   border-radius:10px;
-  background-color:#8E2A24;
-  background-image:url('../../img/brand/khobrngy_mark.svg');
+  background-color:#0A0F18;
+  background-image:url('../../img/brand/ek-mark-48.png');
   background-repeat:no-repeat;
   background-position:center;
-  background-size:32px 32px;
+  background-size:26px 26px;
   box-shadow:0 5px 14px rgba(0,0,0,.34);
   -webkit-backdrop-filter:none;backdrop-filter:none;
   text-indent:-9999px;
-  outline:1.5px solid rgba(255,255,255,.55);
+  outline:1px solid rgba(220,174,82,.6);
   outline-offset:0;
 }
-.hero-img::after{top:14px;inset-inline-end:14px;width:48px;height:48px;border-radius:14px;background-size:48px 48px}
-.hero-side .thumb::after,.mini-grid .thumb::after{top:7px;inset-inline-end:7px;width:26px;height:26px;border-radius:8px;background-size:26px 26px}
-@media(max-width:520px){.hero-img::after{width:42px;height:42px;border-radius:12px;background-size:42px 42px}}
+.hero-img::after{top:14px;inset-inline-end:14px;width:48px;height:48px;border-radius:14px;background-size:40px 40px}
+.hero-side .thumb::after,.mini-grid .thumb::after{top:7px;inset-inline-end:7px;width:26px;height:26px;border-radius:8px;background-size:21px 21px}
+@media(max-width:520px){.hero-img::after{width:42px;height:42px;border-radius:12px;background-size:34px 34px}}
 
 /* ===== هوية الخبرنجي (أ) — أحمر وذهبي ===== */
 :root{--ek-bg:#0A0F18;--ek-bg2:#16202F;--ek-gold:#DCAE52;--ek-gold-l:#FCEFC6;--ek-red:#B32B22;--ek-paper:#F7F2E7;--grad:linear-gradient(135deg,#B32B22,#7E1D16)}
