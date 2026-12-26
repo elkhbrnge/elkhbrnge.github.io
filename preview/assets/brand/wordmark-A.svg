@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-405 -131 810 262" width="810" height="262">
+<title>الخبرنجي — wordmark</title>
+<defs>
+<radialGradient id="ek-bgg" cx="50%" cy="36%" r="74%">
+ <stop offset="0%" stop-color="#16202F"/><stop offset="100%" stop-color="#04060A"/>
+</radialGradient>
+<linearGradient id="ek-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" stop-color="#FCEFC6"/><stop offset="38%" stop-color="#DCAE52"/>
+ <stop offset="62%" stop-color="#8A611E"/><stop offset="88%" stop-color="#DCAE52"/>
+ <stop offset="100%" stop-color="#F7DFA0"/>
+</linearGradient>
+<linearGradient id="ek-gold2" x1="0%" y1="100%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#8A611E"/><stop offset="40%" stop-color="#FCEFC6"/>
+ <stop offset="70%" stop-color="#DCAE52"/><stop offset="100%" stop-color="#8A611E"/>
+</linearGradient>
+<linearGradient id="ek-red" x1="8%" y1="0%" x2="92%" y2="100%">
+ <stop offset="0%" stop-color="#F4685A"/><stop offset="48%" stop-color="#B32B22"/>
+ <stop offset="100%" stop-color="#5C110C"/>
+</linearGradient>
+<linearGradient id="ek-red2" x1="0%" y1="0%" x2="100%" y2="60%">
+ <stop offset="0%" stop-color="#5C110C"/><stop offset="55%" stop-color="#B32B22"/>
+ <stop offset="100%" stop-color="#F4685A"/>
+</linearGradient>
+<radialGradient id="ek-glass" cx="34%" cy="26%" r="84%">
+ <stop offset="0%" stop-color="#8C2A20"/><stop offset="46%" stop-color="#6E1A14"/>
+ <stop offset="100%" stop-color="#3A0E0A"/>
+</radialGradient>
+<linearGradient id="ek-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#F7F2E7"/>
+ <stop offset="100%" stop-color="#E8E1D2"/>
+</linearGradient>
+<radialGradient id="ek-iris" cx="36%" cy="30%" r="76%">
+ <stop offset="0%" stop-color="#F4685A"/><stop offset="55%" stop-color="#B32B22"/>
+ <stop offset="100%" stop-color="#5C110C"/>
+</radialGradient>
+<clipPath id="ek-lens"><circle cx="500" cy="480" r="196"/></clipPath>
+</defs><defs><linearGradient id="ek-wordg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="70%" stop-color="#F7F2E7"/><stop offset="100%" stop-color="#DCD3BF"/></linearGradient></defs><g transform="translate(-401.20,25.70) scale(0.200000,-0.200000)"><path d="M365 -248Q296 -248 237.0 -228.5Q178 -209 134.0 -174.0Q90 -139 65.0 -92.5Q40 -46 40 9Q40 27 43.0 55.5Q46 84 51.0 121.0Q56 158 63 202L233 179Q223 119 217.5 74.5Q212 30 212 11Q212 -21 230.5 -47.0Q249 -73 283.5 -87.5Q318 -102 365 -102H648Q707 -102 733.0 -75.0Q759 -48 759 3V44H931V4Q931 -70 895.5 -126.5Q860 -183 797.0 -215.5Q734 -248 648 -248ZM725 0Q671 0 623.5 12.5Q576 25 535 53L633 174Q650 163 662.5 156.5Q675 150 689.5 148.0Q704 146 725 146H968V0ZM968 0V146Q973 146 977.0 141.0Q981 136 983.0 126.5Q985 117 986.5 103.5Q988 90 988 73Q988 56 986.5 42.5Q985 29 983.0 19.5Q981 10 977.0 5.0Q973 0 968 0ZM299 -471V-340H463V-471ZM512 -471V-340H675V-471Z" fill="url(#ek-wordg)"/><path d="M1502 0V146H1606V0ZM968 0Q963 0 959.0 5.0Q955 10 953.0 19.5Q951 29 949.5 42.5Q948 56 948 73Q948 96 950.0 112.0Q952 128 956.5 137.0Q961 146 968 146ZM968 0V146H1390L1330 100V241Q1330 297 1295.0 326.5Q1260 356 1180 356Q1160 356 1126.0 353.5Q1092 351 1050 345L1035 480Q1078 490 1119.5 496.5Q1161 503 1202 503Q1288 503 1355.5 471.0Q1423 439 1462.5 380.5Q1502 322 1502 241V0ZM1606 0V146Q1611 146 1615.0 141.0Q1619 136 1621.0 126.5Q1623 117 1624.5 103.5Q1626 90 1626 73Q1626 56 1624.5 42.5Q1623 29 1621.0 19.5Q1619 10 1615.0 5.0Q1611 0 1606 0ZM1147 -235V-104H1320V-235Z" fill="url(#ek-wordg)"/><path d="M1606 0V146H1816L1709 57V503H1882V0ZM1606 0Q1601 0 1597.0 5.0Q1593 10 1591.0 19.5Q1589 29 1587.5 42.5Q1586 56 1586 73Q1586 96 1588.0 112.0Q1590 128 1594.5 137.0Q1599 146 1606 146ZM1709 597V728H1882V597Z" fill="url(#ek-wordg)"/><path d="M2456 0V503H2628V57L2521 146H2731V0ZM2249 256V403H2456V256ZM2006 -267Q1995 -267 1979.0 -266.0Q1963 -265 1945 -263L1948 -120Q1966 -120 1981.5 -120.5Q1997 -121 2004 -121Q2038 -121 2057.5 -93.5Q2077 -66 2077 -14V503H2249V-14Q2249 -87 2218.5 -144.5Q2188 -202 2133.5 -234.5Q2079 -267 2006 -267ZM2731 0V146Q2737 146 2740.5 141.0Q2744 136 2746.5 126.5Q2749 117 2750.0 103.5Q2751 90 2751 73Q2751 56 2750.0 42.5Q2749 29 2746.5 19.5Q2744 10 2740.5 5.0Q2737 0 2731 0ZM2455 -235V-104H2628V-235Z" fill="url(#ek-wordg)"/><path d="M3265 0V146H3369V0ZM2731 0Q2726 0 2722.0 5.0Q2718 10 2716.0 19.5Q2714 29 2712.5 42.5Q2711 56 2711 73Q2711 96 2713.0 112.0Q2715 128 2719.5 137.0Q2724 146 2731 146ZM2731 0V146H3153L3093 100V241Q3093 297 3058.0 326.5Q3023 356 2943 356Q2923 356 2889.0 353.5Q2855 351 2813 345L2798 480Q2841 490 2882.5 496.5Q2924 503 2965 503Q3051 503 3118.5 471.0Q3186 439 3225.5 380.5Q3265 322 3265 241V0ZM3369 0V146Q3374 146 3378.0 141.0Q3382 136 3384.0 126.5Q3386 117 3387.5 103.5Q3389 90 3389 73Q3389 56 3387.5 42.5Q3386 29 3384.0 19.5Q3382 10 3378.0 5.0Q3374 0 3369 0ZM2878 589V720H3051V589Z" fill="url(#ek-wordg)"/><path d="M3477 0V700H3649V0ZM3369 0V146H3477V0ZM3369 0Q3364 0 3360.0 5.0Q3356 10 3354.0 19.5Q3352 29 3350.5 42.5Q3349 56 3349 73Q3349 96 3351.0 112.0Q3353 128 3357.5 137.0Q3362 146 3369 146Z" fill="url(#ek-wordg)"/><path d="M3801 0V700H3972V0Z" fill="url(#ek-wordg)"/></g>
+</svg>
