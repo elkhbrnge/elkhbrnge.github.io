@@ -282,7 +282,7 @@ button{font-family:inherit}
 .article-head .lead{font-size:16.5px;color:#4A4A4A;margin-top:14px;line-height:1.85}
 .article-meta{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .article-meta .author{display:flex;align-items:center;gap:9px}
-.article-meta .avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.article-meta .avatar{width:26px;height:26px;border-radius:50%;background:#0A0F18;display:block;object-fit:cover;box-shadow:0 0 0 1px rgba(220,174,82,.45),0 0 10px rgba(226,86,74,.35)}
 .article-meta .author b{color:var(--ink);font-size:13px}
 .article-meta .sep{width:4px;height:4px;border-radius:50%;background:#D3CEC5}
 .share{display:flex;align-items:center;gap:8px}
@@ -537,3 +537,53 @@ button{font-family:inherit}
 .hero-side .thumb::after,
 .mini-grid .thumb::after{ font-size:9px; padding:3px 7px; padding-inline-start:21px; background-size:11px 11px; background-position:4px center; }
 @media(max-width:520px){ .hero-img::after{ font-size:11px; padding:5px 11px; padding-inline-start:28px; background-size:15px 15px; } }
+
+/* ===== علامة الموقع فوق الغلاف: اللوجو بدل النص ===== */
+.card .thumb::after,
+.hero-img::after{
+  content:"";
+  width:32px;height:32px;padding:0;
+  border-radius:10px;
+  background-color:#8E2A24;
+  background-image:url('../../img/brand/khobrngy_mark.svg');
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:32px 32px;
+  box-shadow:0 5px 14px rgba(0,0,0,.34);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  text-indent:-9999px;
+  outline:1.5px solid rgba(255,255,255,.55);
+  outline-offset:0;
+}
+.hero-img::after{top:14px;inset-inline-end:14px;width:48px;height:48px;border-radius:14px;background-size:48px 48px}
+.hero-side .thumb::after,.mini-grid .thumb::after{top:7px;inset-inline-end:7px;width:26px;height:26px;border-radius:8px;background-size:26px 26px}
+@media(max-width:520px){.hero-img::after{width:42px;height:42px;border-radius:12px;background-size:42px 42px}}
+
+/* ===== هوية الخبرنجي (أ) — أحمر وذهبي ===== */
+:root{--ek-bg:#0A0F18;--ek-bg2:#16202F;--ek-gold:#DCAE52;--ek-gold-l:#FCEFC6;--ek-red:#B32B22;--ek-paper:#F7F2E7;--grad:linear-gradient(135deg,#B32B22,#7E1D16)}
+.header{background:var(--ek-bg);border-bottom:0}
+.header::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;z-index:2;background:linear-gradient(90deg,#8A611E 0%,#DCAE52 22%,#FCEFC6 50%,#DCAE52 78%,#8A611E 100%)}
+.header .wrap{height:114px;background:radial-gradient(125% 145% at 50% 0%,#16202F 0%,#0A0F18 72%)}
+.header.stuck{background:var(--ek-bg);box-shadow:0 12px 34px rgba(0,0,0,.38)}
+.header.stuck .wrap{height:88px}
+.hdr-actions{margin-inline-start:auto}
+.ek-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ek-emblem{height:64px;width:auto;filter:drop-shadow(0 0 18px #E2564A66)}
+.ek-words{display:flex;flex-direction:column;align-items:center;gap:5px}
+.ek-word{height:31px;width:auto}
+.ek-lat{font:700 8.5px/1 Cairo,system-ui,sans-serif;letter-spacing:.22em;color:var(--ek-gold);direction:ltr;text-align:center}
+.header .nav a{color:var(--ek-paper)}
+.header .nav a:hover{color:var(--ek-gold-l);background:rgba(220,174,82,.14)}
+.header .nav a.active{background:linear-gradient(135deg,#B32B22,#8E1F19);color:#fff;box-shadow:0 8px 20px rgba(179,43,34,.4)}
+.header .icon-btn{background:#131C29;border-color:#273345;color:#F7DFA0}
+.header .icon-btn:hover{background:#1B2635;border-color:rgba(220,174,82,.55);color:var(--ek-gold-l)}
+.header .subscribe{background:linear-gradient(135deg,#DCAE52,#B98C33);color:#1A1206;box-shadow:0 10px 22px rgba(220,174,82,.28)}
+.footer .ft-lockup{display:block;height:236px;width:auto;max-width:100%}
+@media (min-width:900px){
+  .header .wrap{height:174px}
+  .header.stuck .wrap{height:112px}
+  .ek-emblem{height:118px}
+  .ek-word{height:56px}
+  .ek-lat{font-size:12.5px;letter-spacing:.28em}
+  .footer .ft-lockup{height:300px}
+}
