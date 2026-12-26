@@ -12,11 +12,11 @@
     "updated": "2026-12-26T04:56:33+02:00",
     "author": "إعداد الخبرنجي",
     "hero": {
-      "src": "img/mohamed-gemy-hero-2.jpg",
-      "alt": "محمد جيمي — صورة شخصية",
+      "src": "img/mohamed-gemy-hero.jpg",
+      "alt": "محمد جيمي في بدلة سوداء",
       "caption": "محمد جيمي — صورة خاصة"
     },
-    "ogImage": "img/mohamed-gemy-og-2.jpg",
+    "ogImage": "img/mohamed-gemy-og.jpg",
     "inline": [
       {
         "src": "img/mohamed-gemy-2.jpg",
