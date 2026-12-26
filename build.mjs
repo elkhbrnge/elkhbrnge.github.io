@@ -21,7 +21,7 @@ const files = buildAll(site, articles);
 
 if (demo) {
   for (const d of ['assets', 'img']) fs.cpSync(path.join(root, d), path.join(outDir, d), { recursive: true });
-  fs.copyFileSync(path.join(root, 'favicon.svg'), path.join(outDir, 'favicon.svg'));
+  for (const f of ['favicon.ico', 'favicon-32.png', 'favicon-48.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon-180.png']) fs.copyFileSync(path.join(root, 'img/brand', f), path.join(outDir, f));
 }
 
 for (const f of files) {
