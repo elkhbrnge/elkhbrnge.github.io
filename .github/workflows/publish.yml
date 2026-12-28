@@ -1,0 +1,111 @@
+name: publish
+
+on:
+  repository_dispatch:
+    types: [publish]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch the queued article
+        env:
+          ARTICLE_ID: ${{ github.event.client_payload.id }}
+          ARTICLE_TOKEN: ${{ github.event.client_payload.token }}
+          WORKER: https://news-user.mpnfcp.workers.dev
+        run: |
+          if [ -z "${ARTICLE_ID}" ]; then echo "no payload - nothing to do"; echo "skip=1" >> $GITHUB_ENV; exit 0; fi
+          curl -sS -f -X POST "$WORKER/api/agent/dispatch" \
+            -H 'content-type: application/json' \
+            -d "{\"id\":${ARTICLE_ID},\"token\":\"${ARTICLE_TOKEN}\"}" \
+            -o /tmp/article.json
+          node -e "const a=require('/tmp/article.json'); console.log('article', a.row.id, a.row.site, a.row.title)"
+
+      - name: Apply the article (images + data/articles.json)
+        if: env.skip != '1'
+        run: node tools/apply_article.mjs /tmp/article.json
+
+      - name: Build the site
+        if: env.skip != '1' || github.event_name == 'workflow_dispatch'
+        env:
+          BASE_URL: https://elkhbrnge.github.io/
+        run: node build.mjs
+
+      - name: Commit and push
+        if: env.skip != '1' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; echo "changed=0" >> $GITHUB_ENV; exit 0; fi
+          git commit -m "publish: article ${{ github.event.client_payload.id }}"
+          ok=0
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; ok=1; break; fi
+            echo "push attempt $i rejected, retrying"
+            sleep $((i * 5))
+          done
+          if [ "$ok" != "1" ]; then echo "::error::git push failed after 5 attempts"; exit 1; fi
+          echo "changed=1" >> $GITHUB_ENV
+
+      - name: Wait for Pages, submit to IndexNow and report back
+        if: env.skip != '1'
+        env:
+          ARTICLE_ID: ${{ github.event.client_payload.id }}
+          ARTICLE_TOKEN: ${{ github.event.client_payload.token }}
+          WORKER: https://news-user.mpnfcp.workers.dev
+        run: |
+          URL=$(node -e "console.log(require('/tmp/article.json').url)")
+          SLUG=$(node -e "console.log(require('/tmp/article.json').slug)")
+          SECTION=$(node -e "console.log(require('/tmp/article.json').row.section || 'egypt')")
+          ok=0
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL")
+            echo "check $i: $code"
+            if [ "$code" = "200" ]; then ok=1; break; fi
+            sleep 15
+          done
+          if [ "$ok" = "1" ]; then status=published; note=""; else status=failed; note="الصفحة مش ظاهرة على الموقع بعد النشر"; fi
+          idx="indexnow: skipped"
+          if [ "$ok" = "1" ]; then
+            set +e
+            INDEXNOW_SKIP_WAIT=1 node tools/indexnow.mjs --files "articles/${SLUG}.html index.html sections/${SECTION}.html" > /tmp/idx.log 2>&1
+            irc=$?
+            set -e
+            tail -6 /tmp/idx.log || true
+            if [ "$irc" = "0" ]; then idx="indexnow: ok"; else idx="indexnow: failed"; fi
+          fi
+          echo "indexnow result: $idx"
+          curl -sS -X POST "$WORKER/api/agent/published" \
+            -H 'content-type: application/json' \
+            -d "{\"id\":${ARTICLE_ID},\"token\":\"${ARTICLE_TOKEN}\",\"status\":\"${status}\",\"url\":\"${URL}\",\"slug\":\"${SLUG}\",\"note\":\"${note} ${idx}\"}"
+
+      - name: Report failure
+        if: failure() && env.skip != '1'
+        env:
+          ARTICLE_ID: ${{ github.event.client_payload.id }}
+          ARTICLE_TOKEN: ${{ github.event.client_payload.token }}
+          WORKER: https://news-user.mpnfcp.workers.dev
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          echo "::error::publish failed - see $RUN_URL"
+          curl -sS -X POST "$WORKER/api/agent/published" \
+            -H 'content-type: application/json' \
+            -d "{\"id\":${ARTICLE_ID},\"token\":\"${ARTICLE_TOKEN}\",\"status\":\"failed\",\"note\":\"فشل النشر التلقائي — التفاصيل في Actions: ${RUN_URL}\"}" || true
