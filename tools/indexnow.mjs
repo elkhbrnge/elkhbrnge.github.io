@@ -101,7 +101,8 @@ if (all) {
 urls = [...new Set(urls)];
 if (!urls.length) { console.log('لا صفحات متغيرة — لا إرسال'); process.exit(0); }
 
-await waitForPages();
+if (process.env.INDEXNOW_SKIP_WAIT === '1') console.log('تخطي انتظار النشر (المتصل أكّد إن الصفحة شغالة)');
+else await waitForPages();
 
 const ready = [];
 const changedFiles = files.filter((f) => f.endsWith('.html'));
