@@ -434,7 +434,7 @@ export function bodyHtml(a, base = '') {
       return;
     }
     p++;
-    html += `<p${p === 1 ? ' class="drop"' : ''}>${linkify(esc(t))}</p>`;
+    html += `<p>${linkify(esc(t))}</p>`;
     if (byAfter[p]) html += byAfter[p].map((i) => figureHtml(i, base)).join('');
   });
   Object.keys(byAfter).map(Number).filter((k) => k > p).forEach((k) => { html += byAfter[k].map((i) => figureHtml(i, base)).join(''); });
