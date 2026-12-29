@@ -76,13 +76,22 @@ jobs:
           SLUG=$(node -e "console.log(require('/tmp/article.json').slug)")
           SECTION=$(node -e "console.log(require('/tmp/article.json').row.section || 'egypt')")
           ok=0
-          for i in $(seq 1 40); do
-            code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' "$URL")
-            echo "check $i: $code"
-            if [ "$code" = "200" ]; then ok=1; break; fi
-            sleep 15
-          done
-          if [ "$ok" = "1" ]; then status=published; note=""; else status=failed; note="الصفحة مش ظاهرة على الموقع بعد النشر"; fi
+          code=000
+          # 1) the page file must actually be in the pushed commit
+          git fetch origin main --quiet || true
+          if ! git show "origin/main:articles/${SLUG}.html" >/dev/null 2>&1; then
+            echo "::error::articles/${SLUG}.html is not in origin/main after the push"
+            status=failed; note="الملف مش موجود في الريبو بعد الرفع — الرفع نفسه فيه مشكلة"
+          else
+            # 2) Pages needs a moment to serve the new file: poll for up to ~3 minutes
+            for i in $(seq 1 30); do
+              code=$(curl -s --max-time 15 -o /dev/null -w '%{http_code}' "${URL}?v=${SLUG}-${i}" || echo 000)
+              echo "check $i: $code"
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              sleep 6
+            done
+            if [ "$ok" = "1" ]; then status=published; note=""; else status=failed; note="الصفحة مش ظاهرة بعد ٣ دقايق (آخر كود: ${code})"; fi
+          fi
           idx="indexnow: skipped"
           if [ "$ok" = "1" ]; then
             set +e
