@@ -68,6 +68,11 @@ const abs = (site, p) => (/^https?:/.test(p) ? p : (site.baseUrl || '/').replace
 const asset = (base, p) => (!p ? '' : /^https?:/.test(p) ? p : base + String(p).replace(/^\//, ''));
 /* cards load a 700px variant; article pages use the full image */
 const thumb = (p) => (!p ? '' : /^https?:/.test(p) || !/\.jpe?g$/i.test(p) ? p : String(p).replace(/\.jpe?g$/i, '-w700.jpg'));
+/* every card thumbnail goes through this: no article is left with an empty src */
+const PH_IMG = 'img/logo-512.png';
+const cardImg = (a, base, w, h) => ((a && a.hero && a.hero.src)
+  ? `<img src="${esc(asset(base, thumb(a.hero.src)))}" alt="${esc(a.title)}" loading="lazy" decoding="async" width="${w}" height="${h}">`
+  : `<img class="ph" src="${esc(asset(base, PH_IMG))}" alt="${esc((a && a.title) || '')}" loading="lazy" decoding="async" width="${w}" height="${h}">`);
 
 const SECTIONS = (site) => (site.sections || []).map((s, i) => ({ ...s, order: i }));
 const sectionOf = (site, slug) => SECTIONS(site).find((s) => s.slug === slug) || { slug, name: slug, order: 99 };
@@ -232,20 +237,20 @@ function card(a, base, { cls = '', d = '', hero = false, showDesc = true } = {})
 
 function sideCard(a, base, d = '') {
   return `<a class="card ${d} reveal" href="${base}${articleUrl(a)}">
-  <div class="thumb"><img src="${esc(asset(base, thumb((a.hero || {}).src)))}" alt="${esc(a.title)}" loading="lazy" decoding="async" width="400" height="300"><span class="badge${a.breaking ? ' red' : ''}">${esc(a.sectionName)}</span></div>
+  <div class="thumb">${cardImg(a, base, 400, 300)}<span class="badge${a.breaking ? ' red' : ''}">${esc(a.sectionName)}</span></div>
   <div class="card-body"><h3>${esc(a.title)}</h3>${metaRow(a)}</div>
 </a>`;
 }
 
 function miniCard(a, base, d = '') {
   return `<a class="card ${d} reveal" href="${base}${articleUrl(a)}">
-  <div class="thumb"><img src="${esc(asset(base, thumb((a.hero || {}).src)))}" alt="${esc(a.title)}" loading="lazy" decoding="async" width="400" height="240"></div>
+  <div class="thumb">${cardImg(a, base, 400, 240)}</div>
   <div class="card-body"><h3>${esc(a.title)}</h3><div class="meta"><time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time></div></div>
 </a>`;
 }
 
 function rowItem(a, base) {
-  return `<a class="row-item" href="${base}${articleUrl(a)}"><img src="${esc(asset(base, thumb((a.hero || {}).src)))}" alt="${esc(a.title)}" loading="lazy" decoding="async" width="220" height="150">
+  return `<a class="row-item" href="${base}${articleUrl(a)}">${cardImg(a, base, 220, 150)}
   <div class="ri-txt"><h4>${esc(a.title)}</h4><div class="meta"><time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time><span class="sep"></span><span>${esc(a.sectionName)}</span></div></div></a>`;
 }
 
@@ -311,7 +316,7 @@ export function renderHome(site, all) {
       <div class="band">
         <div class="list-card reveal">${rows.map((a) => rowItem(a, '')).join('')}</div>
         <a class="card tall-card reveal d1" href="${articleUrl(tall)}">
-          <div class="thumb"><img src="${esc(thumb((tall.hero || {}).src))}" alt="${esc(tall.title)}" loading="lazy" decoding="async" width="700" height="470"><span class="badge${tall.breaking ? ' red' : ''}">${esc(tall.sectionName || '')}</span></div>
+          <div class="thumb">${cardImg(tall, '', 700, 470)}<span class="badge${tall.breaking ? ' red' : ''}">${esc(tall.sectionName || '')}</span></div>
           <div class="card-body"><h3>${esc(tall.title)}</h3><p>${esc(tall.description || '')}</p><div class="meta"><time datetime="${esc(tall.date)}" data-rel="${esc(tall.date)}">${relText(tall.date)}</time><span class="sep"></span><span>${readingTime(tall)}</span></div></div>
         </a>
       </div></section>`;
@@ -513,7 +518,7 @@ export function renderArticle(site, all, a) {
       </div>
       <aside class="sidebar">
         <div class="side-card"><h5>الأكثر قراءة</h5><div class="side-list">
-          ${side.map((x) => `<a class="side-item" href="${x.slug}.html"><img src="${esc(asset('../', thumb((x.hero || {}).src)))}" alt="${esc(x.title)}" loading="lazy" decoding="async" width="160" height="120"><div><h6>${esc(x.title)}</h6><span>${esc(x.sectionName)}</span></div></a>`).join('')}
+          ${side.map((x) => `<a class="side-item" href="${x.slug}.html">${cardImg(x, '../', 160, 120)}<div><h6>${esc(x.title)}</h6><span>${esc(x.sectionName)}</span></div></a>`).join('')}
         </div></div>
         ${(a.tags || []).length ? `<div class="side-card"><h5>الأكثر تداولًا</h5><div class="trend">${(a.tags || []).map((t) => `<a href="../${tagPath(tagSlug(t))}">#${esc(t)}</a>`).join('')}</div></div>` : ''}
         <div class="side-card follow"><h5>تابع ${esc(site.name)}</h5><p>كن أول من يعرف الخبر: نشرة يومية وملخص سريع.</p><a class="btn" href="../index.html">كل الأخبار</a></div>
@@ -537,7 +542,7 @@ export function renderBreaking(site, all) {
   <div class="pagehead reveal"><h1>جديد</h1><p>آخر الأخبار لحظة بلحظة من ${esc(site.name)}.</p>
   <div class="chips"><a class="chip on" href="breaking.html">كل الجديد (${fmtNum(list.length)})</a>${SECTIONS(site).map((s) => `<a class="chip" href="sections/${s.slug}.html">${esc(s.name)}</a>`).join('')}</div></div>
   <div class="timeline">${list.map((a) => `<a class="tl-item reveal" href="${articleUrl(a)}">
-    <img src="${esc(thumb((a.hero || {}).src))}" alt="${esc(a.title)}" loading="lazy" decoding="async" width="300" height="200">
+    ${cardImg(a, '', 300, 200)}
     <div class="tl-txt"><span class="tl-time">${esc(sectionOf(site, a.section).name)} · <time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time></span>
     <h3>${esc(a.title)}</h3><p style="font-size:13px;color:var(--muted)">${esc(a.description || '')}</p></div></a>`).join('') || '<div class="empty"><b>مفيش أخبار جديدة دلوقتي</b><span>أول ما ينزل خبر جديد هيظهر هنا فورًا.</span></div>'}</div>
   </main>`;
