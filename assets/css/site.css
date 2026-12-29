@@ -151,6 +151,12 @@ button{font-family:inherit}
 .card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}
 .card .thumb{position:relative;overflow:hidden;background:#E9E4DB}
 .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+/* no main image: the site mark on the soft gradient instead of a broken icon */
+img.ph{object-fit:contain;padding:16%;box-sizing:border-box;background:var(--grad-soft)}
+.card:hover .thumb img.ph{transform:none}
+.row-item img.ph{padding:8px}
+.side-item img.ph{padding:6px}
+.tl-item img.ph{padding:18px}
 .card:hover .thumb img{transform:scale(1.07)}
 .badge{
   position:absolute;top:14px;inset-inline-start:14px;padding:6px 13px;border-radius:999px;
