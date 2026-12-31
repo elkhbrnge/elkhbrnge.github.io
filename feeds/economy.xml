@@ -6,8 +6,15 @@
     <atom:link href="https://elkhbrnge.github.io/feeds/economy.xml" rel="self" type="application/rss+xml" />
     <description>أسعار وسوق وتفاصيل بتأثر في جيب المواطن.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Thu, 31 Dec 2026 11:05:09 +0200</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:06:05 +0200</lastBuildDate>
     <generator>mansheet</generator>
-
+    <item>
+      <title>تقرير حكومي: تغطية مياه الشرب تصل إلى 99% ومحطات التنقية إلى 3227 محطة حتى 2026</title>
+      <link>https://elkhbrnge.github.io/articles/elkhbrnge-water-services-report-2026-31-dec-2026.html</link>
+      <guid isPermaLink="true">https://elkhbrnge.github.io/articles/elkhbrnge-water-services-report-2026-31-dec-2026.html</guid>
+      <description>وزارة الإسكان تستعرض مؤشرات قطاع المرافق: 21.28 مليون مشترك، وانخفاض الفاقد إلى 24.9%، و148 محطة تحلية قائمة وجارٍ تنفيذها.</description>
+      <category>اقتصاد الناس</category>
+      <pubDate>Thu, 31 Dec 2026 11:06:05 +0200</pubDate>
+    </item>
   </channel>
 </rss>
